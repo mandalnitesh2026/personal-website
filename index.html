@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitesh Mandal - Civil Engineer</title>
+    <style>
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f3f4f6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.4rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        nav a:hover { color: #2563eb; background: rgba(37, 99, 235, 0.1); }
+        nav a.active { color: #dc2626; background: rgba(220, 38, 38, 0.15); font-weight: 600; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #b8bfc9; /* Matches your screenshot grey */
+            color: #333;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #111827;
+            font-weight: 800;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: #1e3a8a; /* Dark Blue */
+            min-height: 40px;
+        }
+        
+        /* Cursor for typing effect */
+        .hero-content h2 .cursor {
+            border-right: 3px solid #1e3a8a;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #374151; /* Dark Grey */
+            font-weight: 500;
+        }
+        
+        /* Buttons */
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        
+        .btn { 
+            padding: 0.8rem 2rem; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            display: inline-block; 
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border: none; 
+        }
+        
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+        }
+        
+        .btn-secondary { 
+            background: transparent; 
+            color: #667eea; 
+            border: 2px solid #667eea; 
+        }
+        
+        .btn-secondary:hover { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border-color: #667eea; 
+        }
+
+        /* --- END HERO SECTION --- */
+
+        /* General Section */
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        section h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: #1e3a8a; position: relative; }
+        section h2::after { content: ''; display: block; width: 60px; height: 4px; background: #2563eb; margin: 10px auto 0; }
+
+        /* About */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .about-text p { margin-bottom: 1rem; font-size: 1.1rem; text-align: justify; color: #4b5563; }
+        .about-image { display: flex; justify-content: center; }
+        
+        /* Profile Picture Styling */
+        .about-image img { 
+            width: 300px; 
+            height: 300px; 
+            object-fit: cover; /* Ensures image fills circle without stretching */
+            border-radius: 50%; 
+            border: 8px solid white; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+        }
+
+        /* Cards Grid System */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        
+        .card { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card h3 { color: #2563eb; margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .card p { color: #4b5563; font-size: 0.95rem; }
+
+        /* Experience Specifics */
+        .experience-card { border-left: 4px solid #2563eb; }
+        .experience-card .role { font-size: 1.4rem; font-weight: 700; color: #1e3a8a; }
+        .experience-card .company { font-weight: 600; color: #4b5563; margin-bottom: 0.2rem; }
+        .experience-card .supervisor { font-weight: 600; color: #2563eb; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .experience-card .date { color: #6b7280; font-size: 0.85rem; margin-bottom: 1rem; font-style: italic; }
+        .experience-card ul { margin-left: 1.2rem; color: #4b5563; }
+        .experience-card li { margin-bottom: 0.5rem; }
+
+        /* Projects */
+        .project-card { border-top: 4px solid #1e3a8a; overflow: hidden; }
+        .project-header { background: #f3f4f6; padding: 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .project-body { padding: 1.5rem; }
+        .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-top: 0.5rem; }
+
+        /* Skills */
+        .skill-category h3 { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .skill-category ul { list-style: none; }
+        .skill-category li { padding: 0.5rem 0; border-bottom: 1px dashed #e5e7eb; color: #4b5563; display: flex; justify-content: space-between; }
+
+        /* Gallery */
+        .gallery-tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .tab { padding: 0.5rem 1.5rem; background: #e5e7eb; border-radius: 20px; cursor: pointer; transition: 0.3s; color: #4b5563; }
+        .tab.active, .tab:hover { background: #2563eb; color: white; }
+        
+        .gallery-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .gallery-grid.active { display: grid; animation: fadeIn 0.5s; }
+        .gallery-item { height: 200px; overflow: hidden; border-radius: 8px; cursor: pointer; position: relative; background: #ddd; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border: 4px solid white; }
+        .close-lb { position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; cursor: pointer; }
+
+        /* Footer */
+        footer { background: #1f2937; color: white; text-align: center; padding: 3rem 1rem; margin-top: 4rem; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Blink Animation */
+        @keyframes blink { 0%, 100% { border-color: #1e3a8a; } 50% { border-color: transparent; } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-content { grid-template-columns: 1fr; text-align: center; }
+            nav { padding: 0.5rem; }
+            nav ul { gap: 1rem; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Nitesh Mandal</h1>
+            <h2><span class="typed-text"></span><span class="cursor"></span></h2>
+            <p>Seeking to apply technical and analytical skills toward solving practical challenges in sustainable water management.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                <a href="mailto:076bce110.nitesh@pcampus.edu.np" class="btn btn-secondary">Email Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I am a highly motivated civil engineering graduate from Pulchowk Engineering Campus, Tribhuvan University, Nepal with a strong foundation in groundwater research, data analysis, and Python programming. My academic and professional journey has been driven by a passion for understanding water resources and cultivated my motivation to explore hydrology at larger scales by using remote sensing, geospatial technologies, and AI/ML.</p>
+                <p>My undergraduate research project titled <strong>“Assessing Changes in Groundwater Dynamics and Prospects for Water Security of Madhesh Province, Nepal” (under review)</strong>, involved analyzing groundwater depletion trends, potential drivers, and sustainable management approaches.</p>
+                <p>Currently, I am seeking a research role in water resource engineering where I can leverage my technical skills in GIS, Remote Sensing, hydrological modeling, and Machine Learning for sustainable water resources management.</p>
+            </div>
+            <div class="about-image">
+                <img src="profile.jpeg" alt="Nitesh Mandal">
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2>Key Achievements</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>🏆 Top Ranker</h3>
+                <p>Secured IOE Entrance Rank 167 (Top 1% of 15,000+ students), demonstrating strong academic aptitude.</p>
+            </div>
+            <div class="card">
+                <h3>🎓 Merit Based Scholarship</h3>
+                <p>Merit based scholarship to pursue undergraduate degree at IOE Pulchowk Campus.</p>
+            </div>
+            <div class="card">
+                <h3>🤝 COMPEX Scholar</h3>
+                <p>Accepted in COMPEX Nepal Scholarship Scheme funded by the Government of India.</p>
+            </div>
+            <div class="card">
+                <h3>📝 Published Researcher</h3>
+                <p>Lead author on groundwater research (under review).</p>
+            </div>
+            <div class="card">
+                <h3>👥 Leadership</h3>
+                <p>Survey Camp Captain and Joint-Secretary of Leo Club of Kathmandu Pashupatinath.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="grid-container">
+            <div class="card experience-card">
+                <div class="role">Researcher / Main Author</div>
+                <div class="company">Groundwater Dynamics Project</div>
+                <div class="supervisor">Supervisor: Prof. Dr. Vishnu Prasad Pandey</div>
+                <div class="date">July 2023 - Aug 2024</div>
+                <ul>
+                    <li>Conducted systematic literature review & questionnaire surveys.</li>
+                    <li>Created groundwater level surface maps (IDW) & rainfall thematic maps in QGIS.</li>
+                    <li>Analyzed Land Use Land Cover (LULC) changes using semi-automatic classification.</li>
+                    <li>Data analysis using Python libraries.</li>
+                </ul>
+            </div>
+            <div class="card experience-card">
+                <div class="role">Site Engineer</div>
+                <div class="company">Appolo Engineering & Company (AEC) P. Ltd.</div>
+                <div class="date">May 2025 - Present</div>
+                <ul>
+                    <li>Supervision of daily construction activities and site measurement.</li>
+                    <li>Technical drawing review and field execution management.</li>
+                    <li>Preparation of structural details using AutoCAD & NBC205.</li>
+                    <li>Progress reporting and site log maintenance.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects & Publications</h2>
+        <div class="grid-container">
+            <div class="card project-card">
+                <div class="project-header">
+                    <h3>📄 Research Publication</h3>
+                    <span class="badge">Under Review</span>
+                </div>
+                <div class="project-body">
+                    <p><strong>Topic:</strong> Assessment of groundwater change dynamics and prospects for groundwater recharge in Madhesh Province.</p>
+                    <p>Submitted to the <em>Journal of Environmental Earth Science</em> (I.F: 2.8, Quartile: Q1).</p>
+                    <p style="margin-top:10px; font-size:0.9rem;">Utilized Python for data viz and QGIS for spatial mapping.</p>
+                </div>
+            </div>
+            <div class="card project-card">
+                <div class="project-header">
+                    <h3>🏢 Final Year Project</h3>
+                    <span class="badge">Structural Analysis</span>
+                </div>
+                <div class="project-body">
+                    <p><strong>Topic:</strong> Earthquake Resistant Analysis and Design of Multistorey Commercial Building.</p>
+                    <p>Designed using IS Code and NBC standards. Utilized ETABS, SAFE, and SAP2000 for analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="grid-container">
+            <div class="card skill-category">
+                <h3>💻 Programming & Tech</h3>
+                <ul>
+                    <li>Python (Pandas, Matplotlib) <span>Advanced</span></li>
+                    <li>Machine Learning <span>Intermediate</span></li>
+                    <li>C Programming <span>Intermediate</span></li>
+                    <li>LaTeX (Overleaf) <span>Advanced</span></li>
+                </ul>
+            </div>
+            <div class="card skill-category">
+                <h3>🏗️ Engineering Tools</h3>
+                <ul>
+                    <li>AutoCAD & Civil3D <span>Advanced</span></li>
+                    <li>ETABS, SAP, SAFE <span>Advanced</span></li>
+                    <li>QGIS (GIS Analysis) <span>Advanced</span></li>
+                    <li>Google Earth Engine <span>Intermediate</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-tabs">
+            <div class="tab active" onclick="filterGallery('all')">All</div>
+            <div class="tab" onclick="filterGallery('field')">Field Work</div>
+            <div class="tab" onclick="filterGallery('cert')">Certificates</div>
+        </div>
+
+        <div class="gallery-grid active" id="gallery-grid">
+            <div class="gallery-item field">
+                <img src="fieldwork1.jpeg" alt="Groundwater Survey">
+            </div>
+            <div class="gallery-item field">
+                <img src="fieldwork2.jpeg" alt="Site Supervision">
+            </div>
+            <div class="gallery-item cert">
+                <img src="certificate.jpeg" alt="Certificate">
+            </div>
+            <div class="gallery-item field">
+                <img src="surveycamp.jpeg" alt="Survey Camp">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: white; margin-bottom: 0;">
+        <h2>Contact Information</h2>
+        <div class="grid-container" style="text-align: center;">
+            <div class="card">
+                <h3>📞 Phone</h3>
+                <p>+977 9826756026</p>
+            </div>
+            <div class="card">
+                <h3>📧 Email</h3>
+                <p>076bce110.nitesh@pcampus.edu.np</p>
+            </div>
+            <div class="card">
+                <h3>🔗 LinkedIn</h3>
+                <p>linkedin.com/in/mandalnitesh</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Nitesh Mandal. Built with HTML & CSS.</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close-lb">&times;</span>
+        <img id="lb-img" src="" alt="">
+    </div>
+
+    <script>
+        // Typing Effect
+        const text = "Civil Engineer | Groundwater Researcher | Data Analyst";
+        const typedText = document.querySelector('.typed-text');
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < text.length) {
+                typedText.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const tabs = document.querySelectorAll('.tab');
+            
+            // Toggle Active Tab
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const closeLb = document.querySelector('.close-lb');
+        const images = document.querySelectorAll('.gallery-item img');
+
+        images.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.classList.add('active');
+                lbImg.src = img.src;
+            });
+        });
+
+        closeLb.addEventListener('click', () => lightbox.classList.remove('active'));
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) lightbox.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
